@@ -1,42 +1,47 @@
-class KrsCourse {
-  final String kode;
-  final String nama;
-  final String dosen;
-  final int sks;
-  final String deskripsi;
+class Announcement {
+  final int id;
+  final String title;
+  final String content;
+  final String author;
+  final String category;
+  final String date;
+  final int readCount;
 
-  const KrsCourse({
-    required this.kode,
-    required this.nama,
-    required this.dosen,
-    required this.sks,
-    this.deskripsi = '',
+  const Announcement({
+    required this.id,
+    required this.title,
+    required this.content,
+    required this.author,
+    required this.category,
+    required this.date,
+    required this.readCount,
   });
 
-  static List<KrsCourse> getInitialCourses() {
+  static List<Announcement> getSampleAnnouncements() {
     return const [
-      KrsCourse(
-        kode: 'TRPL501',
-        nama: 'Pemrograman Perangkat Bergerak',
-        dosen: 'Sepyan Purnama Kristanto, M.Kom.',
-        sks: 3,
-        deskripsi: 'Membangun aplikasi mobile cross-platform modern dengan Flutter dan Riverpod.',
-      ),
-      KrsCourse(
-        kode: 'TRPL502',
-        nama: 'Rekayasa Perangkat Lunak Lanjut',
-        dosen: 'Tim Dosen TRPL',
-        sks: 3,
-        deskripsi: 'Penerapan Clean Architecture, Design Patterns, dan CI/CD pipeline.',
-      ),
-      KrsCourse(
-        kode: 'TRPL503',
-        nama: 'Manajemen Basis Data Terdistribusi',
-        dosen: 'Tim Dosen TRPL',
-        sks: 3,
-        deskripsi:
-            'Pengelolaan basis data NoSQL dan relasional berskala besar.',
+      Announcement(
+        id: 1,
+        title: 'Jadwal KRS',
+        content: 'Pengisian jadwal.......',
+        author: 'Bagian Akademik',
+        category: 'Akademik',
+        date: '2026-09-01',
+        readCount: 37,
       ),
     ];
+  }
+
+  factory Announcement.fromJson(Map<String, dynamic> json) {
+    return Announcement(
+      id: json['id'] is int
+          ? json['id'] as int
+          : int.tryParse(json['id'].toString()) ?? 0,
+      title: json['title'] as String? ?? 'Tanpa Judul',
+      content: json['content'] as String? ?? json['body'] as String? ?? '',
+      author: json['author'] as String? ?? 'Admin Jurusan',
+      category: json['category'] as String? ?? 'Akademik',
+      date: json['date'] as String? ?? '2026-09-01',
+      readCount: json['readCount'] is int ? json['readCount'] as int : 0,
+    );
   }
 }

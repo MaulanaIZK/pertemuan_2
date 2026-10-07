@@ -6,8 +6,8 @@ class HeaderBanner extends StatelessWidget {
 
   const HeaderBanner({
     super.key,
-    this.namaMahasiswa = 'annanan',
-    this.nim = '1234567890',
+    this.namaMahasiswa = 'annan',
+    this.nim = '362558302053',
   });
 
   @override
@@ -47,7 +47,7 @@ class HeaderBanner extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Text(
-                  'Semester 5 (2026/2027)',
+                  'Semester 3 (2025/2026)',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 11,

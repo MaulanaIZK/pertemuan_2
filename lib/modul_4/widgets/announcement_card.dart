@@ -27,7 +27,10 @@ class AnnouncementCard extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[],
+            children: <Widget>[
+              // Tag kategori di kiri, tanggal di kanan.
+              // ... (lihat berkas lengkap pada repositori starter)
+            ],
           ),
         ),
       ),

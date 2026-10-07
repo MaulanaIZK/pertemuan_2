@@ -2,18 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/announcement.dart';
-import '../providers/krs_provider.dart';
 
-class CourseDetailScreen extends ConsumerStatefulWidget {
-  final String courseCode;
+class AnnouncementDetailScreen extends ConsumerStatefulWidget {
+  final String announceCode;
 
-  const CourseDetailScreen({super.key, required this.courseCode});
+  const AnnouncementDetailScreen({super.key, required this.announceCode});
 
   @override
-  ConsumerState<CourseDetailScreen> createState() => _CourseDetailScreenState();
+  ConsumerState<AnnouncementDetailScreen> createState() =>
+      _AnnouncementDetailScreenState();
 }
 
-class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
+class _AnnouncementDetailScreenState
+    extends ConsumerState<AnnouncementDetailScreen> {
   bool _isLoading = false;
   bool _hasError = false;
 
@@ -42,7 +43,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Detail Mata Kuliah ${widget.courseCode}'),
+        title: Text('Detail Mata Kuliah ${widget.announceCode}'),
         backgroundColor: const Color(0xFF0284C7),
         foregroundColor: Colors.white,
         actions: [
@@ -62,10 +63,10 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
     );
   }
 
-  KrsCourse? _courseFromState() {
-    final courses = ref.watch(krsProvider);
-    for (final course in courses) {
-      if (course.kode == widget.courseCode) return course;
+  Announcement? _courseFromState() {
+    final annouces = Announcement.getSampleAnnouncements();
+    for (final annouce in annouces) {
+      if (annouce.id == widget.announceCode) return annouce;
     }
     return null;
   }
@@ -132,8 +133,8 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
     }
 
     // 3. STATE 3: EMPTY (Data tidak ditemukan)
-    final course = _courseFromState();
-    if (course == null) {
+    final annouce = _courseFromState();
+    if (annouce == null) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -147,7 +148,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
               ),
               const SizedBox(height: 16),
               Text(
-                'Mata Kuliah "${widget.courseCode}" Tidak Ditemukan',
+                'Mata Kuliah "${widget.announceCode}" Tidak Ditemukan',
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -193,7 +194,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          course.kode,
+                          annouce.id as String,
                           style: const TextStyle(
                             color: Color(0xFF0284C7),
                             fontWeight: FontWeight.bold,
@@ -202,7 +203,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
                         ),
                       ),
                       Text(
-                        '${course.sks} SKS',
+                        '${annouce.title} title',
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
@@ -212,7 +213,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    course.nama,
+                    annouce.author,
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -228,7 +229,7 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        course.dosen,
+                        annouce.category,
                         style: const TextStyle(
                           color: Color(0xFF475569),
                           fontWeight: FontWeight.w500,
@@ -251,8 +252,8 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            course.deskripsi.isNotEmpty
-                ? course.deskripsi
+            annouce.content.isNotEmpty
+                ? annouce.content
                 : 'Belum ada deskripsi silabus untuk mata kuliah ini.',
             style: const TextStyle(
               fontSize: 14,

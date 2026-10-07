@@ -13,6 +13,8 @@ class AnnouncementApi {
   final http.Client _client;
   final bool _milikSendiri;
 
+  /// `true`  → data lokal yang sengaja ditunda 1 detik (uji konsep).
+  /// `false` → request HTTP GET sungguhan.
   final bool modeSimulasi;
 
   static const String baseUrl = 'https://jsonplaceholder.typicode.com';
@@ -26,11 +28,13 @@ class AnnouncementApi {
   ];
 
   Future<List<Announcement>> ambilPengumuman() async {
+    // ── Mode simulasi: tidak menyentuh jaringan sama sekali ──────────────
     if (modeSimulasi) {
       await Future<void>.delayed(const Duration(seconds: 1));
       return Announcement.getSampleAnnouncements();
     }
 
+    // ── Mode nyata: satu request HTTP GET ───────────────────────────────
     final http.Response response;
     try {
       response = await _client
@@ -60,6 +64,8 @@ class AnnouncementApi {
     return List<Announcement>.generate(baris.length, (int i) {
       final Map<String, dynamic> mentah = baris[i] as Map<String, dynamic>;
 
+      // jsonplaceholder hanya menyediakan `id`, `title`, dan `body`.
+      // Empat field sisanya kita lengkapi agar model tetap utuh.
       return Announcement.fromJson(<String, dynamic>{
         'id': mentah['id'],
         'title': mentah['title'],
