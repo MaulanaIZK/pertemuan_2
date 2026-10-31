@@ -5,6 +5,7 @@ class Course {
   final int sks;
   final double progress;
   final String room;
+  final String jenis;
 
   const Course({
     required this.code,
@@ -13,6 +14,7 @@ class Course {
     required this.sks,
     required this.progress,
     this.room = 'Lab Komputer',
+    required this.jenis,
   });
 
   static List<Course> getSampleCourses() {
@@ -24,6 +26,7 @@ class Course {
         sks: 4,
         progress: 0.25,
         room: 'Lab Komputer 3',
+        jenis: 'praktikum',
       ),
 
       Course(
@@ -33,6 +36,7 @@ class Course {
         sks: 3,
         progress: 0.40,
         room: 'Ruang Teori 201',
+        jenis: 'teori',
       ),
 
       Course(
@@ -42,6 +46,7 @@ class Course {
         sks: 3,
         progress: 0.60,
         room: 'Ruang Teori 104',
+        jenis: 'teori',
       ),
 
       Course(
@@ -51,6 +56,7 @@ class Course {
         sks: 2,
         progress: 0.15,
         room: 'Lab Jaringan',
+        jenis: 'praktikum',
       ),
     ];
   }

@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../models/course.dart';
+
 class HeaderBanner extends StatelessWidget {
   final String namaMahasiswa;
   final String nim;
+  static final List<Course> _courses = Course.getSampleCourses();
+  int get totalSks => _courses.fold(0, (sum, c) => sum + c.sks);
 
   const HeaderBanner({
     super.key,
@@ -49,7 +53,7 @@ class HeaderBanner extends StatelessWidget {
                 child: const Text(
                   'Semester 3 (2025/2026)',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: Colors.black,
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                   ),
@@ -85,8 +89,35 @@ class HeaderBanner extends StatelessWidget {
               _StatPill(icon: Icons.task_alt, label: '4 Matakuliah'),
               _StatPill(icon: Icons.grade, label: 'IPK 3.85'),
               _StatPill(icon: Icons.calendar_month, label: '100% Hadir'),
+              _StatPill(icon: Icons.class_, label: 'SKS $totalSks'),
             ],
           ),
+
+          const SizedBox(height: 16),
+          if (totalSks > 24)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: Colors.red,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  const Icon(Icons.warning_amber_rounded, size: 18),
+                  const SizedBox(width: 5),
+                  Text(
+                    'Peringatan: Total SKS melebihi batas maksimal 24 SKS per semester!',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          SizedBox(width: double.infinity),
         ],
       ),
     );
