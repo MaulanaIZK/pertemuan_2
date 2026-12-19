@@ -30,6 +30,7 @@ class _AcademicDashboardScreenState extends State<AcademicDashboardScreen> {
     final _filteredcourse = _courses.where((course) {
       return _selectedCategory.contains(course.jenis);
     });
+    
     return Scaffold(
       appBar: AppBar(
         title: const Text(
