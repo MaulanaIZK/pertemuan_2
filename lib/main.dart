@@ -23,6 +23,14 @@ import 'modul_12/data/repositori_lokal.dart';
 import 'modul_12/data/service_lokal.dart';
 import 'modul_12/data/sinkron_simulasi.dart';
 import 'modul_12/ui/daftar_tugas_layar.dart';
+import 'modul_13/data/perangkat_nyata.dart';
+import 'modul_13/data/repositori_api.dart';
+import 'modul_13/data/repositori_cache.dart';
+import 'modul_13/data/server_latihan.dart';
+import 'modul_13/data/service_lokal.dart';
+import 'modul_13/data/service_tugas_api.dart';
+import 'modul_13/data/sinkron_simulasi.dart';
+import 'modul_13/ui/daftar_tugas_layar.dart';
 
 void main() {
   final hasil = <String>[];
@@ -36,11 +44,19 @@ void main() {
     }
   }
 
-  const pakaiFixture = bool.fromEnvironment('FIXTURE');
-  final ServiceTugas service = pakaiFixture
-      ? const ServiceFixture()
-      : const ServiceSimulasi();
-  final RepositoriTugas repositori = RepositoriMemori(service);
+  // const pakaiFixture = bool.fromEnvironment('FIXTURE');
+  // final ServiceTugas service = pakaiFixture
+  //     ? const ServiceFixture()
+  //     : const ServiceSimulasi();
+  // final RepositoriTugas repositori = RepositoriMemori(service);
+
+  // Modul 13
+  // final server = ServerLatihan(tugasTambahan: 10);
+  // const gunakanCache = bool.fromEnvironment('LATIHAN_CACHE');
+  // final api = RepositoriApi(ServiceTugasApi(server.buatClient()));
+  // final repositori = gunakanCache
+  //     ? RepositoriCache(api, ServiceLokalPreferensi())
+  //     : api;
 
   runApp(const Modul05App());
 
@@ -59,6 +75,19 @@ void main() {
   //     home: DaftarTugasLayar(
   //       repositori: RepositoriLokal(ServiceLokalPreferensi()),
   //       sumber: 'Sumber: penyimpanan lokal',
+  //       perangkat: const PerangkatNyata(),
+  //       sinkron: sinkronSimulasi,
+  //     ),
+  //   ),
+  // );
+
+  // Modul 13
+  // runApp(
+  //   MaterialApp(
+  //     home: DaftarTugasLayar(
+  //       repositori: repositori,
+  //       sumber: 'Sumber: server HTTP tiruan',
+  //       ganggu: server.gangguBerikut,
   //       perangkat: const PerangkatNyata(),
   //       sinkron: sinkronSimulasi,
   //     ),
