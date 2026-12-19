@@ -8,6 +8,8 @@ import "modul_7/modul_07_app.dart";
 import "modul_6/model/tugas.dart";
 import 'modul_6/data/perangkat_nyata.dart';
 import 'modul_6/ui/daftar_tugas_layar.dart';
+import 'modul_9/data/perangkat_nyata.dart';
+import 'modul_9/ui/daftar_tugas_layar.dart';
 
 void main() {
   final hasil = <String>[];
