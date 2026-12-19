@@ -18,6 +18,11 @@ import 'modul_11/data/repositori_tugas.dart';
 import 'modul_11/data/service_tugas.dart';
 import 'modul_11/data/perangkat_nyata.dart';
 import 'modul_11/ui/daftar_tugas_layar.dart';
+import 'modul_12/data/perangkat_nyata.dart';
+import 'modul_12/data/repositori_lokal.dart';
+import 'modul_12/data/service_lokal.dart';
+import 'modul_12/data/sinkron_simulasi.dart';
+import 'modul_12/ui/daftar_tugas_layar.dart';
 
 void main() {
   final hasil = <String>[];
@@ -44,6 +49,18 @@ void main() {
   //     home: DaftarTugasLayar(
   //       ambil: repositori.ambil,
   //       perangkat: const PerangkatNyata(),
+  //     ),
+  //   ),
+  // );
+
+  // Modul 11
+  // runApp(
+  //   MaterialApp(
+  //     home: DaftarTugasLayar(
+  //       repositori: RepositoriLokal(ServiceLokalPreferensi()),
+  //       sumber: 'Sumber: penyimpanan lokal',
+  //       perangkat: const PerangkatNyata(),
+  //       sinkron: sinkronSimulasi,
   //     ),
   //   ),
   // );
