@@ -31,6 +31,7 @@ import 'modul_13/data/service_lokal.dart';
 import 'modul_13/data/service_tugas_api.dart';
 import 'modul_13/data/sinkron_simulasi.dart';
 import 'modul_13/ui/daftar_tugas_layar.dart';
+import 'modul_14/ui/gerbang_sesi.dart';
 
 void main() {
   final hasil = <String>[];
@@ -93,6 +94,9 @@ void main() {
   //     ),
   //   ),
   // );
+
+  // Modul 14
+  // runApp(const MaterialApp(home: GerbangSesi()));
 }
 
 // class MyApp extends StatelessWidget {
