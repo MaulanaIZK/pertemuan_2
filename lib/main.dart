@@ -13,6 +13,11 @@ import 'modul_9/ui/daftar_tugas_layar.dart';
 import 'modul_10/data/simulasi_tugas.dart';
 import 'modul_10/data/perangkat_nyata.dart';
 import 'modul_10/ui/daftar_tugas_layar.dart';
+import 'modul_11/data/repositori_memori.dart';
+import 'modul_11/data/repositori_tugas.dart';
+import 'modul_11/data/service_tugas.dart';
+import 'modul_11/data/perangkat_nyata.dart';
+import 'modul_11/ui/daftar_tugas_layar.dart';
 
 void main() {
   final hasil = <String>[];
@@ -25,7 +30,23 @@ void main() {
       hasil.add('Diterima [${tugas.judul}]: selesai=${tugas.selesai}');
     }
   }
+
+  const pakaiFixture = bool.fromEnvironment('FIXTURE');
+  final ServiceTugas service = pakaiFixture
+      ? const ServiceFixture()
+      : const ServiceSimulasi();
+  final RepositoriTugas repositori = RepositoriMemori(service);
+
   runApp(const Modul05App());
+
+  // runApp(
+  //   MaterialApp(
+  //     home: DaftarTugasLayar(
+  //       ambil: repositori.ambil,
+  //       perangkat: const PerangkatNyata(),
+  //     ),
+  //   ),
+  // );
 }
 
 // class MyApp extends StatelessWidget {
